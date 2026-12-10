@@ -688,7 +688,6 @@ body .chc-float .chc-map{width:100%!important;max-width:none!important;margin:0!
 	let hostOrigin;
 	let apple;
 	let navigationId;
-	let stopThemeColor;
 	const reportAdminBar = () => {
 		if (!hostOrigin) return;
 		window.parent.postMessage({ type: 'studio:preview:admin-bar-state', visible: (() => {
@@ -708,81 +707,6 @@ body .chc-float .chc-map{width:100%!important;max-width:none!important;margin:0!
 	window.addEventListener('popstate', reportAdminBar);
 	window.addEventListener('message', (event) => {
 		if (event.source !== window.parent) return;
-		if (event.data?.type === 'studio:preview:theme-color') {
-			if (!hostOrigin || event.origin !== hostOrigin || typeof event.data.enabled !== 'boolean') return;
-			stopThemeColor?.();
-			stopThemeColor = event.data.enabled ? (function observePreviewThemeColor(report) {
-	if (document.contentType !== "text/html") {
-		report(null);
-		return () => {};
-	}
-	const canvas = document.createElement("canvas");
-	canvas.width = canvas.height = 1;
-	const context = canvas.getContext("2d", { willReadFrequently: true });
-	if (!context) {
-		report(null);
-		return () => {};
-	}
-	let frame = 0;
-	let previous;
-	let media = [];
-	const schedule = () => {
-		if (!frame) frame = requestAnimationFrame(update);
-	};
-	const update = () => {
-		frame = 0;
-		for (const query of media) query.removeEventListener("change", schedule);
-		media = [];
-		let color = null;
-		for (const element of document.querySelectorAll("meta[name][content]")) {
-			if (element.getAttribute("name")?.toLowerCase() !== "theme-color") continue;
-			const condition = element.getAttribute("media");
-			if (condition) {
-				const query = matchMedia(condition);
-				query.addEventListener("change", schedule);
-				media.push(query);
-				if (!query.matches) continue;
-			}
-			const value = element.getAttribute("content")?.trim() ?? "";
-			context.fillStyle = "#010203";
-			context.fillStyle = value;
-			const first = context.fillStyle;
-			context.fillStyle = "#040506";
-			context.fillStyle = value;
-			if (first !== context.fillStyle) continue;
-			context.clearRect(0, 0, 1, 1);
-			context.fillRect(0, 0, 1, 1);
-			const channels = context.getImageData(0, 0, 1, 1).data;
-			color = `#${Array.from(channels).slice(0, 3).map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
-			break;
-		}
-		if (color !== previous) {
-			previous = color;
-			report(color);
-		}
-	};
-	const observer = new MutationObserver(schedule);
-	if (document.head) observer.observe(document.head, {
-		attributes: true,
-		attributeFilter: [
-			"name",
-			"content",
-			"media"
-		],
-		childList: true,
-		subtree: true
-	});
-	schedule();
-	return () => {
-		if (frame) cancelAnimationFrame(frame);
-		observer.disconnect();
-		for (const query of media) query.removeEventListener("change", schedule);
-	};
-})((color) => {
-				window.parent.postMessage({ type: 'studio:preview:theme-color', color, navigationId }, hostOrigin);
-			}) : undefined;
-			return;
-		}
 		if (event.data?.type === 'studio:preview:read-admin-bar') {
 			if (event.origin === hostOrigin) reportAdminBar();
 			return;
@@ -828,10 +752,10 @@ body .chc-float .chc-map{width:100%!important;max-width:none!important;margin:0!
 	.cyberhub-team-grid{display:grid;grid-template-columns:repeat(var(--cyberhub-cols,3),minmax(0,1fr));gap:2rem 1.5rem;margin:1rem 0 2rem}
 	@media (max-width:900px){.cyberhub-team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 	@media (max-width:520px){.cyberhub-team-grid{grid-template-columns:1fr}}
-	.cyberhub-member-photo{width:120px;height:120px;border-radius:50%;overflow:hidden;background:#0B1F3A;display:flex;align-items:center;justify-content:center;margin-bottom:.75rem}
+	.cyberhub-member-photo{width:108px;height:108px;border-radius:50%;overflow:hidden;background:#0B1F3A;display:flex;align-items:center;justify-content:center;margin-bottom:.75rem}
 	.cyberhub-member-photo img{width:100%;height:100%;object-fit:cover}
 	.cyberhub-member-photo span{color:#fff;font-weight:700;font-size:2rem;letter-spacing:.05em}
-	.cyberhub-member.is-compact .cyberhub-member-photo{width:88px;height:88px}
+	.cyberhub-member.is-compact .cyberhub-member-photo{width:108px;height:108px}
 	.cyberhub-member.is-compact .cyberhub-member-photo span{font-size:1.5rem}
 	.cyberhub-member-name{font-size:1.1rem;margin:0 0 .2rem}
 	.cyberhub-member-role{font-weight:600;color:#9B2F89;margin:0 0 .4rem;font-size:.9rem}
@@ -960,7 +884,7 @@ body .chc-float .chc-map{width:100%!important;max-width:none!important;margin:0!
 	.chs-chip[data-tid]:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
 	.chs-chip:hover{background:rgba(255,255,255,.1);border-color:var(--c1);box-shadow:0 0 10px color-mix(in srgb,var(--c1) 55%,transparent)}
 	</style>
-		<style id="cyberhub-showcase-css">
+	<style id="cyberhub-facilities-css">.cyberhub-facility-photo{margin:0 0 1.1rem}.cyberhub-facility-photo img{display:block;width:100%;aspect-ratio:16/9;max-height:380px;object-fit:cover;border-radius:12px}.cyberhub-facility-eq{margin:.6rem 0 1rem 1.2rem;padding:0}.cyberhub-facility-eq li{margin:.2rem 0}.cyberhub-facility-projects{margin:.8rem 0}.cyberhub-projects.cyberhub-facilities{display:grid;grid-template-columns:1fr;gap:1.4rem;align-items:stretch;grid-auto-rows:1fr}@media (min-width:700px){.cyberhub-projects.cyberhub-facilities{grid-template-columns:repeat(2,minmax(0,1fr));width:min(1240px,calc(100vw - 48px));max-width:none;margin-left:calc(50% - min(620px,50vw - 24px))}}@media (min-width:1000px){.cyberhub-projects.cyberhub-facilities{grid-template-columns:repeat(3,minmax(0,1fr))}}.cyberhub-facilities .cyberhub-facility{margin:0;height:100%;box-sizing:border-box;display:flex;flex-direction:column}.cyberhub-facilities .cyberhub-facility .cyberhub-proj-achs{margin-top:auto}.cyberhub-facilities .cyberhub-project-title{font-size:1.25rem}.cyberhub-facilities .cyberhub-proj-achs-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}</style>	<style id="cyberhub-showcase-css">
 	html{scroll-behavior:smooth}
 	.cyberhub-achievement,#showcase-top{scroll-margin-top:90px}
 	.cyberhub-grid{display:grid;grid-template-columns:repeat(var(--cyberhub-cols,5),minmax(0,1fr));gap:1.25rem;margin:1.5rem 0 3rem}
@@ -1035,7 +959,7 @@ body .chc-float .chc-map{width:100%!important;max-width:none!important;margin:0!
 						<div class="wp-block-navigation__responsive-dialog" data-wp-bind--aria-modal="state.ariaModal" data-wp-bind--aria-label="state.ariaLabel" data-wp-bind--role="state.roleAttribute">
 							<button aria-label="Close menu" class="wp-block-navigation__responsive-container-close" data-wp-on--click="actions.closeMenuOnClick"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m13.06 12 6.47-6.47-1.06-1.06L12 10.94 5.53 4.47 4.47 5.53 10.94 12l-6.47 6.47 1.06 1.06L12 13.06l6.47 6.47 1.06-1.06L13.06 12Z"></path></svg></button>
 							<div class="wp-block-navigation__responsive-container-content" data-wp-watch="callbacks.focusFirstElement" id="modal-1-content">
-								<ul class="wp-block-navigation__container has-small-font-size is-responsive wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://astoncyberhub.github.io/"><span class="wp-block-navigation-item__label">Home</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://astoncyberhub.github.io/what-we-do/"><span class="wp-block-navigation-item__label">What we do</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://astoncyberhub.github.io/awarded-projects/"><span class="wp-block-navigation-item__label">Awarded projects</span></a></li><li class="wp-block-navigation-item current-menu-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://astoncyberhub.github.io/collaborations/" aria-current="page"><span class="wp-block-navigation-item__label">Collaborations</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://astoncyberhub.github.io/showcase/"><span class="wp-block-navigation-item__label">Showcase</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://astoncyberhub.github.io/members/"><span class="wp-block-navigation-item__label">Members</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://astoncyberhub.github.io/contact/"><span class="wp-block-navigation-item__label">Contact</span></a></li></ul>
+								<ul class="wp-block-navigation__container has-small-font-size is-responsive wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://astoncyberhub.github.io/"><span class="wp-block-navigation-item__label">Home</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://astoncyberhub.github.io/what-we-do/"><span class="wp-block-navigation-item__label">What we do</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://astoncyberhub.github.io/awarded-projects/"><span class="wp-block-navigation-item__label">Awarded projects</span></a></li><li class="wp-block-navigation-item current-menu-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://astoncyberhub.github.io/collaborations/" aria-current="page"><span class="wp-block-navigation-item__label">Collaborations</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://astoncyberhub.github.io/showcase/"><span class="wp-block-navigation-item__label">Showcase</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://astoncyberhub.github.io/facilities/"><span class="wp-block-navigation-item__label">Facilities</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://astoncyberhub.github.io/members/"><span class="wp-block-navigation-item__label">Members</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://astoncyberhub.github.io/contact/"><span class="wp-block-navigation-item__label">Contact</span></a></li></ul>
 								
 							</div>
 						</div>
