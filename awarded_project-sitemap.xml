@@ -8,13 +8,6 @@
 		</image:image>
 	</url>
 	<url>
-		<loc>https://astoncyberhub.github.io/projects/6g-pilots-and-trials-through-europe/</loc>
-		<lastmod>2026-12-05T23:13:06+00:00</lastmod>
-		<image:image>
-			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/6g-path-logo.jpg</image:loc>
-		</image:image>
-	</url>
-	<url>
 		<loc>https://astoncyberhub.github.io/projects/autonomous-multi-agent-agentic-ai-system-for-6g-networks/</loc>
 		<lastmod>2026-12-05T23:13:07+00:00</lastmod>
 		<image:image>
@@ -54,6 +47,13 @@
 		<lastmod>2026-12-09T01:41:25+00:00</lastmod>
 		<image:image>
 			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/edge-ace-logo.png</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://astoncyberhub.github.io/projects/6g-pilots-and-trials-through-europe/</loc>
+		<lastmod>2026-12-23T19:46:06+00:00</lastmod>
+		<image:image>
+			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/6g-path-logo.jpg</image:loc>
 		</image:image>
 	</url>
 </urlset>

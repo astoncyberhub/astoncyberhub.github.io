@@ -8,13 +8,6 @@
 		</image:image>
 	</url>
 	<url>
-		<loc>https://astoncyberhub.github.io/people/sourav-saha/</loc>
-		<lastmod>2026-12-05T00:20:48+00:00</lastmod>
-		<image:image>
-			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/portrait-member-16.webp</image:loc>
-		</image:image>
-	</url>
-	<url>
 		<loc>https://astoncyberhub.github.io/people/kai-li/</loc>
 		<lastmod>2026-12-05T00:20:51+00:00</lastmod>
 		<image:image>
@@ -78,13 +71,6 @@
 		</image:image>
 	</url>
 	<url>
-		<loc>https://astoncyberhub.github.io/people/jose-m-alcaraz-calero/</loc>
-		<lastmod>2026-12-06T01:28:19+00:00</lastmod>
-		<image:image>
-			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/portrait-member-01.webp</image:loc>
-		</image:image>
-	</url>
-	<url>
 		<loc>https://astoncyberhub.github.io/people/nitin-naik/</loc>
 		<lastmod>2026-12-06T01:33:35+00:00</lastmod>
 		<image:image>
@@ -92,24 +78,10 @@
 		</image:image>
 	</url>
 	<url>
-		<loc>https://astoncyberhub.github.io/people/vitor-jesus/</loc>
-		<lastmod>2026-12-06T04:05:12+00:00</lastmod>
-		<image:image>
-			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/portrait-member-02.webp</image:loc>
-		</image:image>
-	</url>
-	<url>
 		<loc>https://astoncyberhub.github.io/people/paul-grace/</loc>
 		<lastmod>2026-12-06T04:05:13+00:00</lastmod>
 		<image:image>
 			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/portrait-member-07.webp</image:loc>
-		</image:image>
-	</url>
-	<url>
-		<loc>https://astoncyberhub.github.io/people/samara-mayhoub/</loc>
-		<lastmod>2026-12-06T19:06:44+00:00</lastmod>
-		<image:image>
-			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/portrait-member-14.webp</image:loc>
 		</image:image>
 	</url>
 	<url>
@@ -127,24 +99,10 @@
 		</image:image>
 	</url>
 	<url>
-		<loc>https://astoncyberhub.github.io/people/fatemeh-raji/</loc>
-		<lastmod>2026-12-06T19:06:44+00:00</lastmod>
-		<image:image>
-			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/portrait-member-fatemeh-raji.webp</image:loc>
-		</image:image>
-	</url>
-	<url>
 		<loc>https://astoncyberhub.github.io/people/alireza-rastegarpanah/</loc>
 		<lastmod>2026-12-06T19:06:44+00:00</lastmod>
 		<image:image>
 			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/portrait-member-05.webp</image:loc>
-		</image:image>
-	</url>
-	<url>
-		<loc>https://astoncyberhub.github.io/people/zhuangzhuang-dai/</loc>
-		<lastmod>2026-12-06T19:06:44+00:00</lastmod>
-		<image:image>
-			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/portrait-member-12.webp</image:loc>
 		</image:image>
 	</url>
 	<url>
@@ -250,6 +208,48 @@
 		<lastmod>2026-12-15T10:01:10+00:00</lastmod>
 		<image:image>
 			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/portrait-phd-karthikeyan.webp</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://astoncyberhub.github.io/people/sourav-saha/</loc>
+		<lastmod>2026-12-23T19:24:13+00:00</lastmod>
+		<image:image>
+			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/portrait-member-16.webp</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://astoncyberhub.github.io/people/fatemeh-raji/</loc>
+		<lastmod>2026-12-23T19:24:13+00:00</lastmod>
+		<image:image>
+			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/portrait-member-fatemeh-raji.webp</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://astoncyberhub.github.io/people/zhuangzhuang-dai/</loc>
+		<lastmod>2026-12-23T19:24:13+00:00</lastmod>
+		<image:image>
+			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/portrait-member-12.webp</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://astoncyberhub.github.io/people/samara-mayhoub/</loc>
+		<lastmod>2026-12-23T19:27:17+00:00</lastmod>
+		<image:image>
+			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/portrait-member-14.webp</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://astoncyberhub.github.io/people/jose-m-alcaraz-calero/</loc>
+		<lastmod>2026-12-23T19:31:02+00:00</lastmod>
+		<image:image>
+			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/portrait-member-01.webp</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://astoncyberhub.github.io/people/vitor-jesus/</loc>
+		<lastmod>2026-12-23T19:31:02+00:00</lastmod>
+		<image:image>
+			<image:loc>https://astoncyberhub.github.io/wp-content/uploads/2026/12/portrait-member-02.webp</image:loc>
 		</image:image>
 	</url>
 </urlset>
